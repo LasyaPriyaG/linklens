@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkLens — Pause Before You Click</title>
+  <meta name="description" content="LinkLens is a free educational tool that helps you understand warning signs in suspicious links and messages before you click or trust them." />
+  <meta name="theme-color" content="#3b5bdb" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand" data-nav="home" aria-label="LinkLens home">
+        <span class="brand-shield">🛡️</span> LinkLens
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="check">Check</button>
+        <button class="nav-btn" data-nav="learn">Learn</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="view-home" class="view">
+
+      <div class="hero">
+        <p class="hero-badge">🔒 Free · Private · No sign-up · Educational</p>
+        <h1 class="hero-title">Pause Before You Click.</h1>
+        <p class="hero-sub">
+          Not sure whether a link or message is suspicious?
+          Let LinkLens help you understand the warning signs.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-goto="link">🔗 Check a Link</button>
+          <button class="btn btn-secondary" data-goto="message">💬 Check a Message</button>
+        </div>
+      </div>
+
+      <!-- The core journey: Paste → Analyze → Understand → Stay Safe -->
+      <div class="journey" aria-label="How LinkLens works">
+        <div class="journey-step">
+          <span class="step-icon">📋</span><strong>Paste</strong>
+          <small>Copy the link or message you are unsure about.</small>
+        </div>
+        <div class="journey-step">
+          <span class="step-icon">⚙️</span><strong>Analyze</strong>
+          <small>Simple rules look for common warning signs.</small>
+        </div>
+        <div class="journey-step">
+          <span class="step-icon">💡</span><strong>Understand</strong>
+          <small>See exactly which signs were found and why.</small>
+        </div>
+        <div class="journey-step">
+          <span class="step-icon">🛡️</span><strong>Stay Safe</strong>
+          <small>Follow clear advice before you act.</small>
+        </div>
+      </div>
+
+      <p class="trust-row">
+        Runs 100% in your browser &nbsp;·&nbsp; Nothing is uploaded &nbsp;·&nbsp; Nothing is stored
+      </p>
+
+      <!-- ================= DEMO EXAMPLES ================= -->
+      <article class="card demo-card">
+        <h2>🧪 Try LinkLens</h2>
+        <p class="lede">
+          New here? Try one of these fictional examples and watch how the analyzer reacts.
+        </p>
+
+        <div class="demo-grid">
+          <div class="demo-group">
+            <h3>🔗 Demo links</h3>
+            <div class="chips">
+              <button class="chip" data-demo="link-bad">🧪 Fictional phishing link</button>
+              <button class="chip" data-demo="link-ok">🌿 Ordinary page (for contrast)</button>
+            </div>
+            <p class="demo-url"><code>http://example-login-verify.test</code></p>
+          </div>
+
+          <div class="demo-group">
+            <h3>💬 Demo messages</h3>
+            <div class="chips">
+              <button class="chip" data-demo="msg-bad">📩 Urgent “account verification” SMS</button>
+              <button class="chip" data-demo="msg-prize">🎉 “You’ve won” prize scam</button>
+              <button class="chip" data-demo="msg-ok">💬 Normal family text (for contrast)</button>
+            </div>
+            <p class="demo-url"><code>“URGENT: Your account needs verification. Please verify immediately…”</code></p>
+          </div>
+        </div>
+
+        <div class="demo-banner">
+          FICTIONAL DEMO — NOT A REAL WEBSITE
+        </div>
+        <p class="demo-note">
+          All examples use <code>.test</code>, an internet address ending that is officially reserved
+          for testing and can never point to a real website. No real malicious links are used anywhere on this site.
+        </p>
+      </article>
+
+    </section>
+
+    <!-- ================= CHECK VIEW ================= -->
+    <section id="view-check" class="view hidden">
+
+      <!-- Privacy promise -->
+      <div class="promise-box" role="note">
+        🔒 <strong>Our promise:</strong> LinkLens will <strong>never</strong> ask for your passwords,
+        OTPs, PINs, or bank/card details — not here, not by email, not by phone.
+        Only paste links or messages you are unsure about.
+      </div>
+
+      <!-- ---------- LINK CHECKER ---------- -->
+      <article id="link-checker" class="card tool-card">
+        <h2>🔗 Check a suspicious link</h2>
+        <p class="lede">
+          Paste the web address below. LinkLens only reads its text and structure —
+          it never opens the website, downloads anything, or sends data anywhere.
+        </p>
+
+        <form id="link-form" class="analyze-form" novalidate>
+          <label class="visually-hidden" for="link-input">Web address to analyze</label>
+          <input
+            id="link-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste a URL here..."
+          />
+          <button type="submit" class="btn btn-primary">Analyze Link</button>
+        </form>
+        <p id="link-error" class="field-error hidden">Please paste a link first.</p>
+
+        <div id="link-result" class="result-panel hidden" aria-live="polite"></div>
+      </article>
+
+      <!-- ---------- MESSAGE CHECKER ---------- -->
+      <article id="message-checker" class="card tool-card">
+        <h2>💬 Check a suspicious message</h2>
+        <p class="lede">
+          Paste an SMS, email, WhatsApp message, or social-media message below.
+          LinkLens looks for common scam techniques in the wording.
+        </p>
+
+        <form id="message-form" class="analyze-form" novalidate>
+          <label class="visually-hidden" for="message-input">Message to analyze</label>
+          <textarea
+            id="message-input"
+            rows="7"
+            placeholder="Paste an SMS, email, WhatsApp message, or social-media message here..."></textarea>
+          <button type="submit" class="btn btn-primary">Analyze Message</button>
+        </form>
+        <p id="message-error" class="field-error hidden">Please paste a message first.</p>
+
+        <div id="message-result" class="result-panel hidden" aria-live="polite"></div>
+      </article>
+
+    </section>
+
+    <!-- ================= LEARN VIEW ================= -->
+    <section id="view-learn" class="view hidden">
+      <div class="page-head">
+        <h1>📚 Learn Cyber Safety</h1>
+        <p class="lede">Short, simple lessons — no technical background needed.</p>
+      </div>
+
+      <div class="learn-grid">
+
+        <article class="card learn-card">
+          <div class="lc-emoji">🎣</div>
+          <h3>What is Phishing?</h3>
+          <p>
+            Phishing (it sounds like “fishing”) is when scammers pretend to be someone you trust —
+            your bank, a delivery company, a social network — hoping you will take the bait and
+            hand over private information like passwords or OTPs.
+          </p>
+          <p>
+            They use fake links, fake websites, and fake urgency. Remember:
+            <strong>real companies never ask for your password or OTP by message or call.</strong>
+          </p>
+        </article>
+
+        <article class="card learn-card">
+          <div class="lc-emoji">🔗</div>
+          <h3>How to recognize a suspicious link</h3>
+          <ul class="tips">
+            <li><strong>Read it slowly.</strong> <code>paypa1-secure.com</code> is not <code>paypal.com</code>.</li>
+            <li><strong>Look for https://</strong> — but know that scam sites can have it too.</li>
+            <li><strong>Beware of “@”</strong>, raw IP numbers, and long chains of subdomains.</li>
+            <li><strong>Long-press or hover</strong> a link on your phone/computer to preview where it really goes.</li>
+            <li><strong>In doubt? Don’t click.</strong> Type the website’s address yourself instead.</li>
+          </ul>
+        </article>
+
+        <article class="card learn-card">
+          <div class="lc-emoji">🔐</div>
+          <h3>Why should I never share my OTP?</h3>
+          <p>
+            An OTP (One-Time Password) is a private code sent only to you, that proves
+            <em>“this is really me.”</em> Whoever has it can log in as you, approve payments,
+            or take over your account within seconds.
+          </p>
+          <p>
+            Banks and real companies will <strong>never</strong> call, text, or email asking for it.
+            If anyone asks — even someone claiming to be from your bank — it is a scam.
+            Hang up or delete the message.
+          </p>
+        </article>
+
+        <article class="card learn-card">
+          <div class="lc-emoji">🚨</div>
+          <h3>Why do scammers create urgency?</h3>
+          <p>
+            “Your account closes in 24 hours!” “Pay now or lose everything!”
+            Fear plus hurry makes people act first and think later — that is exactly what scammers want.
+          </p>
+          <p>
+            Real problems almost never vanish because you took ten minutes to check.
+            <strong>Pause. Breathe. Verify through official channels.</strong>
+          </p>
+        </article>
+
+        <article class="card learn-card">
+          <div class="lc-emoji">🎁</div>
+          <h3>Fake rewards and prizes</h3>
+          <p>
+            “You’ve won a lottery you never entered!” Real prizes do not require you to pay a
+            “release fee”, “shipping charge”, or share card details to claim them.
+          </p>
+          <p>
+            A simple rule: <strong>if you did not enter, you did not win.</strong>
+            And if something looks too good to be true, it is not true.
+          </p>
+        </article>
+
+        <article class="card learn-card">
+          <div class="lc-emoji">🌐</div>
+          <h3>How to verify a website</h3>
+          <ul class="tips">
+            <li><strong>Ignore the link</strong> in the message completely.</li>
+            <li><strong>Type the address yourself</strong> in your browser, or open the organisation’s official app.</li>
+            <li><strong>Compare spelling carefully</strong> — one different letter means a fake site.</li>
+            <li><strong>Search</strong> “company name official site” if you’re unsure what the real address is.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-tagline">🛡️ LinkLens — Pause Before You Click.</p>
+      <p>
+        An independent educational project. LinkLens analyzes only the text you paste,
+        runs entirely in your browser, stores nothing, and cannot guarantee that any link or message
+        is safe or unsafe. When in doubt, verify through official channels.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
